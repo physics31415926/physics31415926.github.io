@@ -1,0 +1,43 @@
+import { readFile, writeFile, mkdir, copyFile, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import novels from '../src/data/novels.json' with { type: 'json' };
+const { books } = novels;
+import { renderToString } from 'react-dom/server';
+import React from 'react';
+import { createServer } from 'vite';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const { App, resolvePage } = await vite.ssrLoadModule('/src/main.jsx');
+
+async function renderRoute(route, relativeFile) {
+  const appHtml = renderToString(React.createElement(App, { page: route }));
+  const safeData = JSON.stringify(route).replace(/</g, '\\u003c');
+  const page = template
+    .replace('<!--app-html-->', appHtml)
+    .replace('<!--page-data-->', safeData);
+  const destination = path.join(dist, relativeFile);
+  await mkdir(path.dirname(destination), { recursive: true });
+  await writeFile(destination, page, 'utf8');
+}
+
+await renderRoute(resolvePage('/', ''), 'index.html');
+for (const book of books) {
+  await renderRoute({ type: 'book', book }, `novels/${book.slug}/index.html`);
+  for (const chapter of book.chapters) {
+    const destination = `novels/${book.slug}/${chapter.file}`;
+    const chapterPath = path.join(root, 'src', 'data', 'chapters', book.slug, `${chapter.file}.json`);
+    const chapterData = JSON.parse(await readFile(chapterPath, 'utf8'));
+    await renderRoute({ type: 'chapter', book, chapter }, destination);
+    const chapterOutput = path.join(dist, 'novels', book.slug, `${chapter.file}.json`);
+    await mkdir(path.dirname(chapterOutput), { recursive: true });
+    await writeFile(chapterOutput, JSON.stringify(chapterData), 'utf8');
+  }
+}
+await copyFile(path.join(root, 'CNAME'), path.join(dist, 'CNAME'));
+await writeFile(path.join(dist, '.nojekyll'), '', 'utf8');
+await vite.close();
+console.log(`Prerendered homepage, ${books.length} book indexes and ${books.reduce((n, book) => n + book.chapters.length, 0)} chapters.`);
