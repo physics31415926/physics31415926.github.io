@@ -19,7 +19,7 @@ for(const route of paths){
 const chapter=await readFile(path.join(root,'novels/ecliptic/01.html'),'utf8');
 const shelf=await readFile(path.join(root,'novels/index.html'),'utf8');
 if(!shelf.includes('empty-shelf') || /class="tile-title"|万字|预计阅读/.test(shelf))throw new Error('Unexpected bookcase content');
-for(const book of novels.books) if(!shelf.includes(`href="/novels/${book.slug}/index.html"><span>${book.title}</span>`))throw new Error(`Missing spine for ${book.slug}`);
+for(const book of novels.books) if(!shelf.includes(`href="/novels/${book.slug}/index.html"><span class="book-spine" data-book="${book.slug}"><span>${book.title}</span>`))throw new Error(`Missing linked spine for ${book.slug}`);
 for(const book of novels.books) for(const c of book.chapters){
   const html=await readFile(path.join(root,'novels',book.slug,c.file),'utf8');
   if(!html.includes('预计阅读') || !html.includes((book.wordCount/10000).toFixed(1)))throw new Error(`Missing reader statistics for ${book.slug}`);

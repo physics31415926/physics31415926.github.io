@@ -1,7 +1,7 @@
 shelf-serif.ttf:
 Copyright 2012 Google Inc. All Rights Reserved.
 
-stationery-home.woff and stationery-feedback.woff:
+stationery-home.woff, stationery-feedback.woff and reader-*.woff2:
 Subset from Noto Serif SC, Version 2.02;241114204558;non-release.
 © 2017-2023 Adobe (http://www.adobe.com/).
 

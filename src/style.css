@@ -214,6 +214,7 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .feedback-page .feedback-context { background: var(--mint); border-color: #9a8253; }
 .feedback-page .button { background: var(--stationery-ink); color: var(--paper); }
 .feedback-page .reading-link { color: var(--stationery-ink); background: var(--mint); }
+.chapter-shell .prose-content { line-height: 1.9; }
 
 .home-tiles.landing-page { min-height: 0; width: min(calc(100% - 48px), 820px); margin: clamp(48px, 16vh, 148px) auto; padding: 0; }
 body:has(.landing-page) { background: var(--stationery-paper); }

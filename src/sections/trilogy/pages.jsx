@@ -35,7 +35,7 @@ export function BookIndexPage({ book }) {
   </main>;
 }
 export function ReaderPage({ book, chapter }) {
-  const [fontSize, setFontSize] = useState(18);
+  const [fontSize, setFontSize] = useState(19);
   const [progress, setProgress] = useState(0);
   const [resume, setResume] = useState(0);
   const [chapterHtml, setChapterHtml] = useState(chapter.html || '');

@@ -110,9 +110,8 @@
    continue the front rails backwards, rather than tilting on hover. */
 .directory[data-section="novels"] { perspective: 2000px; perspective-origin: 48% 41%; }
 #books.bookcase {
-  --case-depth: clamp(24px, 4vw, 66px);
-  transform-style: preserve-3d;
-  transform: rotateX(4deg) rotateY(-8deg);
+  --case-depth: clamp(8px, 1.2vw, 18px);
+  transform: none;
 }
 #books.bookcase::before, #books.bookcase::after {
   content: ''; position: absolute; pointer-events: none;
@@ -120,12 +119,12 @@
 }
 #books.bookcase::before {
   left: 0; top: 0; width: 100%; height: var(--case-depth);
-  transform: rotateX(-90deg);
+  transform: translateY(-100%) skewX(-35deg); transform-origin: bottom left;
   background: linear-gradient(#e9c69742,#88644538),var(--wood) center / 540px 145px;
 }
 #books.bookcase::after {
   left: 100%; top: 0; height: 100%; width: var(--case-depth);
-  transform: rotateY(90deg);
+  transform: skewY(-55deg); width: calc(var(--case-depth) * .7);
   background: linear-gradient(90deg,#36271caf,#51362159),var(--wood) right / 215px 540px;
 }
 #books .bookcase-row::before {
@@ -136,5 +135,19 @@
   box-shadow: inset 0 -1px #dbb48b;
 }
 @media (max-width:640px) {
-  #books.bookcase { width: calc(100% - 12px); --case-depth: 24px; transform: rotateX(3deg) rotateY(-5deg); }
+  #books.bookcase { width: calc(100% - 12px); --case-depth: 8px; }
+}
+#books .book-slot {
+  position: relative; display: block; flex: 0 0 clamp(48px,5.5vw,98px);
+  text-decoration: none; cursor: pointer; transform-style: preserve-3d;
+}
+#books .book-slot .book-spine { width: 100%; }
+#books .book-slot .book-spine::before, #books .book-slot .book-spine::after { pointer-events: auto; }
+#books .book-slot:is(:hover,:focus-visible) { z-index: 3; }
+#books .book-slot:focus-visible { outline: 3px solid #fff0b6; outline-offset: 4px; }
+@media (prefers-reduced-motion:no-preference) {
+  #books .book-slot:focus-visible .book-spine { transform: translateZ(50px) translateY(-7px) rotateX(-8deg) rotateY(-32deg); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #books .book-slot:hover .book-spine { transform: translateZ(50px) translateY(-7px) rotateX(-8deg) rotateY(-32deg); }
 }

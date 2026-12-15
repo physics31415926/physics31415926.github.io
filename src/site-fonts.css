@@ -22,6 +22,9 @@
   font-family: var(--stationery-type);
 }
 .home-tiles:not(.directory) :is(.tile-title, .tile-english),
-.feedback-page :is(.eyebrow, h1, h2, blockquote, input, textarea, select, option, button, .reading-link, .form-status) {
+.feedback-page :is(.eyebrow, h1, h2, blockquote, .reading-link, .form-status) {
   font-family: var(--stationery-type);
+}
+.feedback-page form :is(label, input, textarea, select, option, button) {
+  font-family: var(--display);
 }
