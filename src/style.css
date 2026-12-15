@@ -141,3 +141,36 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .contents-list a:is(:hover, :focus-visible) { color: var(--ink-accent); background: hsl(var(--hue) 32% 93%); }
 .contents-page a:focus-visible { outline: 2px solid var(--ink-accent); outline-offset: -2px; }
 @media (max-width: 650px) { .contents-list { columns: 1; } }
+
+/* Poly Haven CC0 scans: wood_table and fabric_pattern_07. */
+.bookcase {
+  border-color: #684b36;
+  background: linear-gradient(100deg, #2a201ba6, #6c51383d 68%), url('/tiles/wood.webp') center / 610px auto;
+  box-shadow: inset 4px 7px 18px #20120e99, 0 13px 24px -12px #38241888;
+}
+.bookcase-row { position: relative; border-bottom-color: #805d40; }
+.bookcase-row:not(.empty-shelf)::after {
+  content: ''; position: absolute; inset: auto 0 -10px; height: 10px; pointer-events: none;
+  background: linear-gradient(#ffffff24, #24160f80), url('/tiles/wood.webp') center / 420px 90px;
+  box-shadow: 0 4px 6px #261b1480;
+}
+.book-spine {
+  background-image: linear-gradient(90deg, #17121088, transparent 18%, transparent 74%, #11181770), url('/tiles/cloth.webp');
+  background-size: auto, 110px; background-color: hsl(var(--hue) 40% 34%); background-blend-mode: normal, soft-light;
+}
+.shelf-rail { background: linear-gradient(#36241c55, #21161077), url('/tiles/wood.webp') bottom / 500px 120px; }
+.shelf-rail a { color: #fff3d4; background: #503e2e; border-color: #ad9870; box-shadow: inset 0 1px #ffffff29, 0 1px 2px #1f170f88; }
+.tiles .tile[data-section='novels'] {
+  --accent: #fff1ce;
+  background: linear-gradient(105deg, #422421ed 0%, #64372ed9 48%, #774a30a6), url('/tiles/cloth.webp') center / 240px;
+  border-color: #795041; color: var(--accent);
+}
+.tiles .tile[data-section='projects'] {
+  --accent: #ecf8ff;
+  background-color: #224456;
+  background-image: linear-gradient(90deg, #183241f5, transparent 80%), linear-gradient(#a4e1ed24 1px, transparent 1px), linear-gradient(90deg, #a4e1ed24 1px, transparent 1px);
+  background-size: auto, 16px 16px, 16px 16px;
+  border-color: #385965; color: var(--accent);
+}
+.tiles .tile[data-section] .tile-art { width: 77%; filter: sepia(.5); opacity: .87; }
+.tiles .tile[data-section='projects'] .tile-art { filter: grayscale(.8) sepia(.25) hue-rotate(135deg); }
