@@ -18,9 +18,11 @@ for(const route of paths){
 }
 const chapter=await readFile(path.join(root,'novels/ecliptic/01.html'),'utf8');
 const shelf=await readFile(path.join(root,'novels/index.html'),'utf8');
-if(!shelf.includes('empty-shelf') || novels.books.some(book => !Number.isSafeInteger(book.wordCount) || book.wordCount <= 0 || !shelf.includes((book.wordCount/10000).toFixed(1))))throw new Error('Missing shelf or book statistics');
+if(!shelf.includes('empty-shelf') || /class="tile-title"|万字|预计阅读/.test(shelf))throw new Error('Unexpected bookcase content');
+for(const book of novels.books) if(!shelf.includes(`href="/novels/${book.slug}/index.html"><span>${book.title}</span>`))throw new Error(`Missing spine for ${book.slug}`);
 for(const book of novels.books) for(const c of book.chapters){
- const html=await readFile(path.join(root,'novels',book.slug,c.file),'utf8');
+  const html=await readFile(path.join(root,'novels',book.slug,c.file),'utf8');
+  if(!html.includes('预计阅读') || !html.includes((book.wordCount/10000).toFixed(1)))throw new Error(`Missing reader statistics for ${book.slug}`);
  if(/<h1[^>]*>第[^<]{1,6}章/.test(html))throw new Error(`${book.slug}/${c.file}: chapter number repeated in heading`);
  const target=`/trilogy/?book=${book.slug}&amp;chapter=${c.file.slice(0,2)}#feedback`;
  if(!html.includes(`class="reading-link reader-feedback-tile" href="${target}"`))throw new Error(`${book.slug}/${c.file}: feedback tile missing`);

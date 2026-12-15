@@ -82,8 +82,11 @@ export function ReaderPage({ book, chapter }) {
   }
 
   const chapterNumber = String(index + 1).padStart(2, '0');
+  const minutes = Math.max(5, Math.round(book.wordCount / 2000) * 5);
+  const duration = [Math.floor(minutes / 60) && `${Math.floor(minutes / 60)} 小时`, minutes % 60 && `${minutes % 60} 分钟`].filter(Boolean).join(' ');
   return <main className="reading-shell chapter-shell" data-book={book.slug}>
     <div className="reading-tools"><div><strong>{book.title}</strong><div className="reading-label">第 {index + 1} 章 / 共 {book.chapters.length} 章 · 已读 {progress}%</div></div><div className="reader-controls"><button type="button" aria-label="缩小字号" onClick={() => setFontSize(size => Math.max(16, size - 1))}>A−</button><button type="button" aria-label="放大字号" onClick={() => setFontSize(size => Math.min(24, size + 1))}>A+</button>{resume > 200 && <button type="button" onClick={jumpToSaved}>继续上次阅读</button>}</div>
+    <small className="book-stats">全书约 {(book.wordCount / 10000).toFixed(1)} 万字 · 预计阅读 {duration}</small>
     <div className="reading-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress / 100})` }} /></div></div>
     <article className="reader prose" ref={articleRef} style={{ '--reader-font-size': `${fontSize}px` }}>
       <h1>{chapterName(chapter.title)}</h1>
