@@ -19,6 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 正文在私有仓库 mybook，用只读 deploy key 检出，只在构建时使用。
+      - uses: actions/checkout@v4
+        with:
+          repository: physics31415926/mybook
+          ssh-key: ${{ secrets.MYBOOK_DEPLOY_KEY }}
+          path: .content
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
           version: 10
