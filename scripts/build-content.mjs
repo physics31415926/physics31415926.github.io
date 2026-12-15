@@ -30,12 +30,11 @@ function markdown(text) {
   const flush = () => {
     if (para.length) {
       const value = para.join(' ');
-      const dialogue = para.length === 1 && (value.startsWith('"') || value.startsWith('“')) ? ' class="dialogue"' : '';
-      out.push(`<p${dialogue}>${inline(value)}</p>`);
+      out.push(`<p>${inline(value.replace(/"([^"\n]+)"/g, '“$1”'))}</p>`);
       para.length = 0;
     }
     if (quote.length) {
-      out.push('<blockquote>' + quote.map(q => `<p>${inline(q)}</p>`).join('') + '</blockquote>');
+      out.push(...quote.map(q => `<p>${inline(q.replace(/"([^"\n]+)"/g, '“$1”'))}</p>`));
       quote.length = 0;
     }
   };
