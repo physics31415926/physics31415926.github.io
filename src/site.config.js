@@ -5,18 +5,8 @@ export const sections = [
   { id: 'projects', title: '项目', href: '/#projects' },
 ];
 
-// 首页「项目」板块展示的仓库。按显示顺序排列，description 为空时不显示简介。
+// 首页「项目」板块展示的仓库，按显示顺序排列。列表为空时板块显示「暂无内容」。description 和 language 可省略。
 export const projects = [
-  {
-    name: 'fl-plugin-upgrade-workflow',
-    url: 'https://github.com/physics31415926/fl-plugin-upgrade-workflow',
-    description: 'Configurable vLLM Plugin FL upgrade workflow with parallel backend validation and local dashboard',
-    language: 'Python',
-  },
-  {
-    name: 'DD2437_ANN',
-    url: 'https://github.com/physics31415926/DD2437_ANN',
-    description: 'ANN_group',
-    language: 'Jupyter Notebook',
-  },
+  // 示例：
+  // { name: 'repo-name', url: 'https://github.com/physics31415926/repo-name', description: '一句话简介', language: 'Python' },
 ];
