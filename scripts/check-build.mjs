@@ -5,6 +5,13 @@ const root=path.resolve('dist');
 const paths=['index.html','novels/index.html','projects/index.html','trilogy/index.html',...novels.books.flatMap(book=>[`novels/${book.slug}/index.html`,...book.chapters.map(c=>`novels/${book.slug}/${c.file}`)])];
 for(const route of paths){
  const text=await readFile(path.join(root,route),'utf8');
+ if(/<header\b|<footer\b|class="breadcrumb"/.test(text))throw new Error(`${route}: unexpected site navigation`);
+ if(/^novels\/[^/]+\/index\.html$/.test(route)){
+   const book=novels.books.find(b=>route===`novels/${b.slug}/index.html`);
+   const links=[...text.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(m=>m[1]);
+   const expected=[...book.chapters.map(c=>`/novels/${book.slug}/${c.file}`),'/novels/'];
+   if(JSON.stringify(links)!==JSON.stringify(expected))throw new Error(`${route}: unexpected directory links`);
+ }
  if(!text.includes('id="root"'))throw new Error(`${route}: missing app root`);
  if(!text.includes('assets/index-'))throw new Error(`${route}: missing React bundle`);
  if((text.match(/<h1\b/g)||[]).length!==1)throw new Error(`${route}: wrong h1 count`);
@@ -14,7 +21,7 @@ if(!chapter.includes('id="feedback"') && !chapter.includes('对这一章提建�
 const firstJson=await readFile(path.join(root,'novels/ecliptic/01.html.json'),'utf8');
 if(!firstJson.includes('你今天为什么要算那个公式'))throw new Error('chapter content missing');
 for(const book of novels.books) for(const c of book.chapters){const j=JSON.parse(await readFile(path.join(root,'novels',book.slug,c.file+'.json'),'utf8'));if(!j.html||!j.title)throw new Error(`${book.slug}/${c.file}: chapter data missing`)}
-for(const [route,needle] of [['index.html','href="/projects/"'],['index.html','class="tile"'],['projects/index.html','暂无内容'],['index.html','href="/novels/"'],['novels/index.html','href="/trilogy/"'],['trilogy/index.html','id="feedback"']]){if(!(await readFile(path.join(root,route),'utf8')).includes(needle))throw new Error(`${route}: missing ${needle}`)}
+for(const [route,needle] of [['index.html','href="/projects/"'],['index.html','class="tile"'],['projects/index.html','暂无内容'],['index.html','href="/novels/"'],['novels/index.html','id="books"'],['trilogy/index.html','id="feedback"']]){if(!(await readFile(path.join(root,route),'utf8')).includes(needle))throw new Error(`${route}: missing ${needle}`)}
 const homepage=(await readFile(path.join(root,'trilogy/index.html'),'utf8')).replace(/<script[\s\S]*?<\/script>/g,'').replace(/action="[^"]*"/g,'');
 for(const privateText of ['Activate Form','FormSubmit','mailto:','lingxiaowang31415926'])if(homepage.includes(privateText))throw new Error(`homepage exposes ${privateText}`);
 console.log(`Validated ${paths.length} prerendered routes, 62 lazy chapter payloads, home sections, trilogy feedback form and hidden delivery details.`)

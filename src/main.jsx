@@ -42,6 +42,10 @@ export function resolvePage(pathname, search = '') {
 // 旧版首页上的反馈表单和三部曲列表已移到 /trilogy/，保留旧链接可用。
 function redirectLegacyHomeLinks() {
   const { pathname, search, hash } = window.location;
+  if (/^\/trilogy(?:\/index\.html|\/)?$/.test(pathname) && hash !== '#feedback' && !new URLSearchParams(search).has('book')) {
+    window.location.replace('/novels/#books');
+    return true;
+  }
   if (pathname !== '/' && pathname !== '/index.html') return false;
   if (hash === '#projects') { window.location.replace('/projects/'); return true; }
   const params = new URLSearchParams(search);
