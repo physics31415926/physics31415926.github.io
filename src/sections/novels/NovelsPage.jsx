@@ -1,9 +1,12 @@
 import React from 'react';
 import { novels } from '../../site.config.js';
 import { books } from '../../data/novels.json';
+import './bookcase.css';
 
 export function NovelList() {
   return <div id="books" className="bookcase">
+    <i className="frame-post frame-post-left" aria-hidden="true" />
+    <i className="frame-post frame-post-right" aria-hidden="true" />
     {novels.map(novel => <section className="bookcase-row" key={novel.id} aria-label={novel.title}>
       {novel.id === 'trilogy' ? books.map(book =>
         <a key={book.slug} className="book-spine" data-book={book.slug} href={`/novels/${book.slug}/index.html`}>
