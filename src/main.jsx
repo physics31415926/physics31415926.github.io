@@ -5,6 +5,7 @@ import { NovelsPage } from './sections/novels/NovelsPage.jsx';
 import { ProjectsPage } from './sections/projects/ProjectsPage.jsx';
 import { books, TrilogyPage, BookIndexPage, ReaderPage } from './sections/trilogy/pages.jsx';
 import './style.css';
+import './site-fonts.css';
 
 export function App({ page }) {
   if (page.type === 'novels') return <NovelsPage />;
