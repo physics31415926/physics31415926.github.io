@@ -17,8 +17,11 @@ for(const route of paths){
  if((text.match(/<h1\b/g)||[]).length!==1)throw new Error(`${route}: wrong h1 count`);
 }
 const chapter=await readFile(path.join(root,'novels/ecliptic/01.html'),'utf8');
+const shelf=await readFile(path.join(root,'novels/index.html'),'utf8');
+if(!shelf.includes('empty-shelf') || novels.books.some(book => !Number.isSafeInteger(book.wordCount) || book.wordCount <= 0 || !shelf.includes((book.wordCount/10000).toFixed(1))))throw new Error('Missing shelf or book statistics');
 for(const book of novels.books) for(const c of book.chapters){
  const html=await readFile(path.join(root,'novels',book.slug,c.file),'utf8');
+ if(/<h1[^>]*>第[^<]{1,6}章/.test(html))throw new Error(`${book.slug}/${c.file}: chapter number repeated in heading`);
  const target=`/trilogy/?book=${book.slug}&amp;chapter=${c.file.slice(0,2)}#feedback`;
  if(!html.includes(`class="reading-link reader-feedback-tile" href="${target}"`))throw new Error(`${book.slug}/${c.file}: feedback tile missing`);
 }

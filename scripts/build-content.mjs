@@ -18,6 +18,12 @@ const books = [
 const escapeHtml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
 const inline = s => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 
+// 只统计正文：汉字逐字、英文逐词；标题、排版标记、数字和标点不单独计数。
+function countWords(text) {
+  const body = text.replace(/^[^\S\r\n]*#{1,2}[^\S\r\n]+[^\r\n]*/gm, '');
+  return (body.match(/\p{Script=Han}|[A-Za-z]+(?:['’][A-Za-z]+)*/gu) || []).length;
+}
+
 // 把章节 Markdown 转成阅读页 HTML。支持 # / ## 标题、--- 分隔线、> 终端记录和普通段落。
 function markdown(text) {
   const out = [], para = [], quote = [];
@@ -65,9 +71,12 @@ for (const book of books) {
   const sources = (await readdir(directory)).filter(name => /^第.*\.md$/.test(name)).sort();
   if (!sources.length) throw new Error(`${directory} 里没有章节文件`);
   const chapters = [];
+  let wordCount = 0;
   for (const [index, sourceName] of sources.entries()) {
     const filename = `${String(index + 1).padStart(2, '0')}.html`;
-    const prose = markdown((await readFile(path.join(directory, sourceName), 'utf8')).replace(/^\uFEFF/, ''));
+    const text = (await readFile(path.join(directory, sourceName), 'utf8')).replace(/^\uFEFF/, '');
+    wordCount += countWords(text);
+    const prose = markdown(text);
     const match = prose.match(/^<h1>([\s\S]*?)<\/h1>([\s\S]*)$/);
     if (!match) throw new Error(`${book.source}/${sourceName} 第一行必须是 "# 章节标题"`);
     const title = match[1].replace(/<[^>]*>/g, '').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
@@ -78,6 +87,7 @@ for (const book of books) {
     await writeFile(output, JSON.stringify({ ...chapter, html: match[2] }), 'utf8');
   }
   delete book.source;
+  book.wordCount = wordCount;
   book.chapters = chapters;
 }
 await writeFile(path.join(dataDir, 'novels.json'), JSON.stringify({ books }), 'utf8');
