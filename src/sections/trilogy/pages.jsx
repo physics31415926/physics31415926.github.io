@@ -49,15 +49,20 @@ export function ReaderPage({ book, chapter }) {
   useEffect(() => {
     if (chapterHtml) return undefined;
     const controller = new AbortController();
-    fetch(`/novels/${book.slug}/${chapter.file}.json`, { signal: controller.signal })
+    fetch(`/novels/${book.slug}/${chapter.file}.json?v=${chapter.revision}`, { signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error('chapter unavailable');
         return response.json();
       })
-      .then(data => { setChapterHtml(data.html); setChapterStatus('ready'); })
+      .then(data => {
+        const body = new DOMParser().parseFromString(data.html, 'text/html').body;
+        for (const quote of body.querySelectorAll('blockquote')) quote.replaceWith(...quote.childNodes);
+        for (const paragraph of body.querySelectorAll('.dialogue')) paragraph.classList.remove('dialogue');
+        setChapterHtml(body.innerHTML); setChapterStatus('ready');
+      })
       .catch(error => { if (error.name !== 'AbortError') setChapterStatus('error'); });
     return () => controller.abort();
-  }, [book.slug, chapter.file, chapterHtml]);
+  }, [book.slug, chapter.file, chapter.revision, chapterHtml]);
 
   useEffect(() => {
     if (chapterStatus !== 'ready') return undefined;

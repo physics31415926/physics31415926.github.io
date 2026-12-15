@@ -27,6 +27,10 @@ for(const book of novels.books) for(const c of book.chapters){
  const target=`/trilogy/?book=${book.slug}&amp;chapter=${c.file.slice(0,2)}#feedback`;
  if(!html.includes(`class="reading-link reader-feedback-tile" href="${target}"`))throw new Error(`${book.slug}/${c.file}: feedback tile missing`);
 }
+for(const b of novels.books) for(const c of b.chapters){
+ const {html}=JSON.parse(await readFile(path.join(root,'novels',b.slug,c.file+'.json'),'utf8'));
+ if(!c.revision || /<blockquote\b|class="dialogue"/i.test(html))throw new Error(`${b.slug}/${c.file}: obsolete quote markup`);
+}
 const firstJson=await readFile(path.join(root,'novels/ecliptic/01.html.json'),'utf8');
 if(!firstJson.includes('你今天为什么要算那个公式'))throw new Error('chapter content missing');
 for(const book of novels.books) for(const c of book.chapters){const j=JSON.parse(await readFile(path.join(root,'novels',book.slug,c.file+'.json'),'utf8'));if(!j.html||!j.title)throw new Error(`${book.slug}/${c.file}: chapter data missing`)}

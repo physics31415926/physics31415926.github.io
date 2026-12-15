@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // 正文来自私有仓库 physics31415926/mybook，不放在本仓库里。
@@ -79,7 +80,8 @@ for (const book of books) {
     const match = prose.match(/^<h1>([\s\S]*?)<\/h1>([\s\S]*)$/);
     if (!match) throw new Error(`${book.source}/${sourceName} 第一行必须是 "# 章节标题"`);
     const title = match[1].replace(/<[^>]*>/g, '').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
-    const chapter = { file: filename, title, label: title };
+    const revision = createHash('sha256').update(match[2]).digest('hex').slice(0, 12);
+    const chapter = { file: filename, title, label: title, revision };
     chapters.push(chapter);
     const output = path.join(chapterDataDir, book.slug, `${filename}.json`);
     await mkdir(path.dirname(output), { recursive: true });
