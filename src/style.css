@@ -61,3 +61,4 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .directory-content,.directory-actions{display:grid;gap:14px;min-width:0}.directory-actions{grid-auto-rows:1fr}
 .chapter-panel li{display:flex;min-width:0}
 .chapter-panel .reading-link{width:100%;height:auto;min-height:4rem;background:hsl(var(--hue) var(--sat) 79%);color:hsl(var(--hue) 35% 18%);border-color:hsl(var(--hue) var(--sat) 66%);line-height:1.5;overflow-wrap:anywhere}
+.reader-feedback-tile{height:auto;background:hsl(var(--hue) 48% 84%);border-color:hsl(var(--hue) 40% 70%);color:hsl(var(--hue) 35% 18%);font-weight:600}

@@ -80,7 +80,7 @@ export function ReaderPage({ book, chapter }) {
   }
 
   const chapterNumber = String(index + 1).padStart(2, '0');
-  return <main className="reading-shell chapter-shell">
+  return <main className="reading-shell chapter-shell" data-book={book.slug}>
     <div className="reading-tools"><div><strong>{book.title}</strong><div className="reading-label">第 {index + 1} 章 / 共 {book.chapters.length} 章 · 已读 {progress}%</div></div><div className="reader-controls"><button type="button" aria-label="缩小字号" onClick={() => setFontSize(size => Math.max(16, size - 1))}>A−</button><button type="button" aria-label="放大字号" onClick={() => setFontSize(size => Math.min(24, size + 1))}>A+</button>{resume > 200 && <button type="button" onClick={jumpToSaved}>继续上次阅读</button>}</div>
     <div className="reading-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress / 100})` }} /></div></div>
     <article className="reader prose" ref={articleRef} style={{ '--reader-font-size': `${fontSize}px` }}>
@@ -89,6 +89,7 @@ export function ReaderPage({ book, chapter }) {
       {chapterStatus === 'error' && <p className="reader-loading" role="alert">本章暂时无法载入，请刷新重试。</p>}
       {chapterStatus === 'ready' && <div className="prose-content" dangerouslySetInnerHTML={{ __html: chapterHtml }} />}
     </article>
-    <nav className="reading-links" aria-label="阅读操作">{previous && <a className="reading-link" href={`/novels/${book.slug}/${previous.file}`}>← 上一章</a>}<a className="reading-link" href={`/novels/${book.slug}/index.html`}>章节目录</a>{next && <a className="reading-link" href={`/novels/${book.slug}/${next.file}`}>下一章 →</a>}<a className="reading-link" href={`/trilogy/?book=${book.slug}&chapter=${chapterNumber}#feedback`}>对这一章提建议 ↗</a></nav>
+    <a className="reading-link reader-feedback-tile" href={`/trilogy/?book=${book.slug}&chapter=${chapterNumber}#feedback`}>提交本章反馈 →</a>
+    <nav className="reading-links" aria-label="阅读操作">{previous && <a className="reading-link" href={`/novels/${book.slug}/${previous.file}`}>← 上一章</a>}<a className="reading-link" href={`/novels/${book.slug}/index.html`}>章节目录</a>{next && <a className="reading-link" href={`/novels/${book.slug}/${next.file}`}>下一章 →</a>}</nav>
   </main>;
 }

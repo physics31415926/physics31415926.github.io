@@ -17,7 +17,11 @@ for(const route of paths){
  if((text.match(/<h1\b/g)||[]).length!==1)throw new Error(`${route}: wrong h1 count`);
 }
 const chapter=await readFile(path.join(root,'novels/ecliptic/01.html'),'utf8');
-if(!chapter.includes('id="feedback"') && !chapter.includes('对这一章提建议'))throw new Error('chapter feedback link missing');
+for(const book of novels.books) for(const c of book.chapters){
+ const html=await readFile(path.join(root,'novels',book.slug,c.file),'utf8');
+ const target=`/trilogy/?book=${book.slug}&amp;chapter=${c.file.slice(0,2)}#feedback`;
+ if(!html.includes(`class="reading-link reader-feedback-tile" href="${target}"`))throw new Error(`${book.slug}/${c.file}: feedback tile missing`);
+}
 const firstJson=await readFile(path.join(root,'novels/ecliptic/01.html.json'),'utf8');
 if(!firstJson.includes('你今天为什么要算那个公式'))throw new Error('chapter content missing');
 for(const book of novels.books) for(const c of book.chapters){const j=JSON.parse(await readFile(path.join(root,'novels',book.slug,c.file+'.json'),'utf8'));if(!j.html||!j.title)throw new Error(`${book.slug}/${c.file}: chapter data missing`)}
