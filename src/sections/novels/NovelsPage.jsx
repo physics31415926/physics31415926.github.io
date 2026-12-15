@@ -20,5 +20,5 @@ export function NovelList() {
 }
 
 export function NovelsPage() {
-  return <TileDirectory title="小说" action={{ href: '/trilogy/#feedback', title: '读者反馈' }}><NovelList /></TileDirectory>;
+  return <TileDirectory title="小说" section="novels" action={{ href: '/trilogy/#feedback', title: '读者反馈' }}><NovelList /></TileDirectory>;
 }

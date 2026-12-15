@@ -3,7 +3,7 @@ import { TileDirectory } from '../../components/TileDirectory.jsx';
 import { ProjectList } from './ProjectList.jsx';
 
 export function ProjectsPage() {
-  return <TileDirectory title="项目">
+  return <TileDirectory title="项目" section="projects">
     <section className="directory-panel projects-panel">
       <span className="eyebrow">Projects</span>
       <h2>项目</h2>

@@ -1,7 +1,7 @@
 import React from 'react';
 
-export function TileDirectory({ title, children, action }) {
-  return <main className="home-tiles directory">
+export function TileDirectory({ title, section, children, action }) {
+  return <main className="home-tiles directory" data-section={section}>
     <div className="directory-grid">
       <h1 className="visually-hidden">{title}</h1>
       <div className="directory-content">{children}</div>

@@ -62,3 +62,14 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .chapter-panel li{display:flex;min-width:0}
 .chapter-panel .reading-link{width:100%;height:auto;min-height:4rem;background:hsl(var(--hue) var(--sat) 79%);color:hsl(var(--hue) 35% 18%);border-color:hsl(var(--hue) var(--sat) 66%);line-height:1.5;overflow-wrap:anywhere}
 .reader-feedback-tile{height:auto;background:hsl(var(--hue) 48% 84%);border-color:hsl(var(--hue) 40% 70%);color:hsl(var(--hue) 35% 18%);font-weight:600}
+
+/* Shared entrance and directory palettes; book tiles retain their individual hues. */
+.home-tiles{--display:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;background:linear-gradient(120deg,#f7f1e9,#eef0ee)}
+[data-section="novels"]{--tint:#eedbd1;--sheet:#fff5e8;--accent:#663747;--edge:#c8a59c}
+[data-section="projects"]{--tint:#cedfe6;--sheet:#eff6f6;--accent:#21495c;--edge:#98b5bf}
+.tiles .tile[data-section],.directory-panel,.directory-actions .tile{background:linear-gradient(130deg,var(--sheet,var(--paper)),var(--tint,var(--mint)));border-color:var(--edge,var(--line));color:var(--accent,var(--ink))}
+.tiles .tile[data-section]{background:radial-gradient(ellipse at var(--x) var(--y),#ffffff70,transparent 55%),linear-gradient(130deg,var(--sheet,var(--paper)),var(--tint,var(--mint)))}
+.home-tiles .tile-title,.directory-panel h2,.book-tiles strong,.directory-actions .tile{font-family:var(--display);font-weight:600;letter-spacing:.06em}
+.home-tiles .tile-title{font-size:clamp(2rem,4vw,3.2rem);line-height:1.22}
+.tile-english{font:italic 1rem/1.5 Georgia,"Times New Roman",serif;letter-spacing:.06em;text-transform:none;color:var(--accent,var(--ink))}
+.directory-panel h2{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.4}.book-tiles strong{font-size:1.15rem}.book-tiles .eyebrow{color:inherit}
