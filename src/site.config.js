@@ -1,8 +1,8 @@
 // 站点栏目配置。首页按这里的顺序为每个栏目显示一个方块，导航栏也用这份列表。
 // 新增栏目时：在 sections 里登记，在 src/sections/ 下建对应页面，再在 src/main.jsx 里加路由。
 export const sections = [
-  { id: 'novels', title: '小说', href: '/novels/', symbol: '✦', english: 'Fiction' },
-  { id: 'projects', title: '项目', href: '/projects/', symbol: '{ }', english: 'Projects' },
+  { id: 'novels', title: '小说', href: '/novels/', image: '/tiles/fiction.svg', english: 'Fiction' },
+  { id: 'projects', title: '项目', href: '/projects/', image: '/tiles/projects.svg', english: 'Projects' },
 ];
 
 // 「小说」页面列出的作品，按显示顺序排列。新写一部作品时在这里加一项。

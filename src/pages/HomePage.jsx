@@ -25,7 +25,7 @@ export function HomePage() {
     <h1 className="visually-hidden">Physics π</h1>
     <nav className="tiles" aria-label="栏目">
       {sections.map((section, i) => <a className="tile" href={section.href} key={section.id} style={{ '--i': i }} onPointerMove={trackPointer} onPointerLeave={resetPointer}>
-        <span className="tile-symbol" aria-hidden="true">{section.symbol}</span>
+        {section.image && <img className="tile-art" src={section.image} alt="" draggable={false} />}
         <span className="tile-title">{section.title}</span>
         <span className="tile-english">{section.english} <b aria-hidden="true">→</b></span>
       </a>)}
