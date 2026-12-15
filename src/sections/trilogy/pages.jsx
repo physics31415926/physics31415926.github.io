@@ -18,12 +18,14 @@ export function TrilogyPage({ initialBook, initialChapter }) {
 
 export function BookIndexPage({ book }) {
   return <main className="reading-shell book-index">
-    <h1 className="visually-hidden">{book.title} · 章节目录</h1>
-    <ol className="chapter-grid chapter-panel" data-book={book.slug}>
+    <section className="chapter-panel" data-book={book.slug}>
+    <h1>{book.title}</h1>
+    <ol className="chapter-grid">
       {book.chapters.map((chapter, index) => <li key={chapter.file} style={{ '--sat': `${24 + 54 * index / Math.max(1, book.chapters.length - 1)}%` }}>
         <a className="reading-link" href={`/novels/${book.slug}/${chapter.file}`}>{chapter.label}</a>
       </li>)}
     </ol>
+    </section>
     <a className="reading-link" href="/novels/">← 返回小说</a>
   </main>;
 }
