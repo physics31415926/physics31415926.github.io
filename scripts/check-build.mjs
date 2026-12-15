@@ -2,7 +2,7 @@ import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import novels from '../src/data/novels.json' with { type: 'json' };
 const root=path.resolve('dist');
-const paths=['index.html',...novels.books.flatMap(book=>[`novels/${book.slug}/index.html`,...book.chapters.map(c=>`novels/${book.slug}/${c.file}`)])];
+const paths=['index.html','trilogy/index.html',...novels.books.flatMap(book=>[`novels/${book.slug}/index.html`,...book.chapters.map(c=>`novels/${book.slug}/${c.file}`)])];
 for(const route of paths){
  const text=await readFile(path.join(root,route),'utf8');
  if(!text.includes('id="root"'))throw new Error(`${route}: missing app root`);
@@ -14,6 +14,7 @@ if(!chapter.includes('id="feedback"') && !chapter.includes('对这一章提建�
 const firstJson=await readFile(path.join(root,'novels/ecliptic/01.html.json'),'utf8');
 if(!firstJson.includes('你今天为什么要算那个公式'))throw new Error('chapter content missing');
 for(const book of novels.books) for(const c of book.chapters){const j=JSON.parse(await readFile(path.join(root,'novels',book.slug,c.file+'.json'),'utf8'));if(!j.html||!j.title)throw new Error(`${book.slug}/${c.file}: chapter data missing`)}
-const homepage=(await readFile(path.join(root,'index.html'),'utf8')).replace(/<script[\s\S]*?<\/script>/g,'').replace(/action="[^"]*"/g,'');
+for(const [route,needle] of [['index.html','id="projects"'],['index.html','/trilogy/'],['trilogy/index.html','id="feedback"']]){if(!(await readFile(path.join(root,route),'utf8')).includes(needle))throw new Error(`${route}: missing ${needle}`)}
+const homepage=(await readFile(path.join(root,'trilogy/index.html'),'utf8')).replace(/<script[\s\S]*?<\/script>/g,'').replace(/action="[^"]*"/g,'');
 for(const privateText of ['Activate Form','FormSubmit','mailto:','lingxiaowang31415926'])if(homepage.includes(privateText))throw new Error(`homepage exposes ${privateText}`);
-console.log(`Validated ${paths.length} prerendered routes, 62 lazy chapter payloads, feedback form and hidden delivery details.`)
+console.log(`Validated ${paths.length} prerendered routes, 62 lazy chapter payloads, home sections, trilogy feedback form and hidden delivery details.`)
