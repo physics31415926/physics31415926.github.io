@@ -73,3 +73,8 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .home-tiles .tile-title{font-size:clamp(2rem,4vw,3.2rem);line-height:1.22}
 .tile-english{font:italic 1rem/1.5 Georgia,"Times New Roman",serif;letter-spacing:.06em;text-transform:none;color:var(--accent,var(--ink))}
 .directory-panel h2{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.4}.book-tiles strong{font-size:1.15rem}.book-tiles .eyebrow{color:inherit}
+.fiction-panel::before{content:none}
+.fiction-heading{position:relative;isolation:isolate;display:grid;align-content:center;gap:4px;min-height:clamp(120px,18vh,170px)}
+.fiction-heading .tile-art{z-index:-1;width:64%}
+.fiction-panel h2{font-size:1.25rem;margin:1rem 0 .75rem}
+.fiction-panel .mini-tile{border-radius:8px}
