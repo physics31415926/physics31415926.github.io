@@ -105,3 +105,36 @@
   #books.bookcase { width: 100%; }
   #books .bookcase-row { padding-inline: 12px; }
 }
+
+/* A stationary cabinet in three-quarter view. Its top and right cheek
+   continue the front rails backwards, rather than tilting on hover. */
+.directory[data-section="novels"] { perspective: 2000px; perspective-origin: 48% 41%; }
+#books.bookcase {
+  --case-depth: clamp(24px, 4vw, 66px);
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-8deg);
+}
+#books.bookcase::before, #books.bookcase::after {
+  content: ''; position: absolute; pointer-events: none;
+  transform-origin: 0 0; border: 1px solid #513823;
+}
+#books.bookcase::before {
+  left: 0; top: 0; width: 100%; height: var(--case-depth);
+  transform: rotateX(-90deg);
+  background: linear-gradient(#e9c69742,#88644538),var(--wood) center / 540px 145px;
+}
+#books.bookcase::after {
+  left: 100%; top: 0; height: 100%; width: var(--case-depth);
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg,#36271caf,#51362159),var(--wood) right / 215px 540px;
+}
+#books .bookcase-row::before {
+  content: ''; position: absolute; pointer-events: none;
+  inset: auto 0 0; height: clamp(14px, 2.5vh, 28px);
+  clip-path: polygon(2.5% 0,97.5% 0,100% 100%,0 100%);
+  background: linear-gradient(#35251977,#f2c99228),var(--wood) center 65% / 570px 108px;
+  box-shadow: inset 0 -1px #dbb48b;
+}
+@media (max-width:640px) {
+  #books.bookcase { width: calc(100% - 12px); --case-depth: 24px; transform: rotateX(3deg) rotateY(-5deg); }
+}
