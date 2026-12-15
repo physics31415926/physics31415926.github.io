@@ -42,3 +42,13 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .return-tile{min-height:110px;justify-content:center;align-items:center;font-weight:600}
 @media(max-width:680px){.directory-grid{grid-template-columns:1fr}.return-tile{min-height:64px;flex-direction:row;gap:10px;padding:12px}}
 @media(prefers-reduced-motion:reduce){.tile,.tile-symbol,.tile-english b{animation:none;transition:none;transform:none!important}}
+.reading-shell{width:min(calc(100% - 32px),960px);margin:clamp(18px,4vw,54px) auto}
+.chapter-shell{max-width:780px}
+.reading-shell .book-intro,.reading-tools{background:linear-gradient(130deg,var(--paper),var(--mint));border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,36px);margin:0;max-width:none}
+.chapter-grid,.reading-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;list-style:none;padding:0;margin:18px 0}
+.reading-links{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+.reading-link{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;padding:16px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.reading-link:hover{transform:translateY(-2px);box-shadow:0 6px 18px #344b3715}}
+.reading-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 22px}
+.reading-tools .reading-progress{flex:0 0 100%}.reading-tools .reader-controls{flex-wrap:wrap}.reading-tools button{border-radius:8px;min-height:36px}
+.chapter-shell .reader{border-radius:16px;margin:14px auto;min-height:min(50vh,390px)}

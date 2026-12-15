@@ -42,11 +42,11 @@ export function TrilogyPage({ initialBook, initialChapter }) {
 }
 
 export function BookIndexPage({ book }) {
-  return <Page current="novels" className="book-index">
-    <Breadcrumb items={[{ label: '小说', href: '/novels/' }, { label: '三部曲', href: '/trilogy/' }, { label: book.title }]} />
+  return <main className="reading-shell book-index">
     <section className="book-intro"><p className="eyebrow">Trilogy / {book.number}</p><h1>{book.title}</h1><p className="question">{book.question}</p><p>{book.description}</p><p className="reading-label">{book.chapters.length} 章 · 建议按三部顺序阅读</p><div className="actions"><a className="button" href={`/novels/${book.slug}/01.html`}>从第一章开始 →</a><a className="text-link" href="/trilogy/#books">返回系列</a></div></section>
-    <section className="section"><div className="section-heading"><h2>章节目录</h2><span className="eyebrow">Contents</span></div><ol className="toc">{book.chapters.map(chapter => <li key={chapter.file}><a href={`/novels/${book.slug}/${chapter.file}`}>{chapter.label}</a></li>)}</ol></section>
-  </Page>;
+    <section><h2>章节目录</h2><ol className="chapter-grid">{book.chapters.map(chapter => <li key={chapter.file}><a className="reading-link" href={`/novels/${book.slug}/${chapter.file}`}>{chapter.label}</a></li>)}</ol></section>
+    <nav className="reading-links" aria-label="返回栏目"><a className="reading-link" href="/novels/">← 小说</a><a className="reading-link" href="/">返回首页</a></nav>
+  </main>;
 }
 
 export function ReaderPage({ book, chapter }) {
@@ -75,6 +75,7 @@ export function ReaderPage({ book, chapter }) {
   }, [book.slug, chapter.file, chapterHtml]);
 
   useEffect(() => {
+    if (chapterStatus !== 'ready') return undefined;
     const saved = Number(localStorage.getItem(key) || 0);
     setResume(saved);
     if (saved > 0 && articleRef.current) articleRef.current.scrollTop = saved;
@@ -92,24 +93,22 @@ export function ReaderPage({ book, chapter }) {
     element.addEventListener('scroll', onScroll, { passive: true });
     update();
     return () => element.removeEventListener('scroll', onScroll);
-  }, [key]);
+  }, [key, chapterStatus]);
 
   function jumpToSaved() {
     if (articleRef.current) articleRef.current.scrollTo({ top: resume, behavior: 'smooth' });
   }
 
   const chapterNumber = String(index + 1).padStart(2, '0');
-  return <Page current="novels" className="reader-layout">
-    <div className="reader-topline"><Breadcrumb items={[{ label: '小说', href: '/novels/' }, { label: '三部曲', href: '/trilogy/' }, { label: book.title, href: `/novels/${book.slug}/index.html` }, { label: `第 ${index + 1} 章` }]} /><span>{book.number} / {chapterNumber} · 共 {book.chapters.length} 章</span></div>
-    <div className="reading-progress" aria-label={`本章阅读进度 ${progress}%`}><span style={{ transform: `scaleX(${progress / 100})` }} /></div>
-    <div className="reader-toolbar"><span className="reading-label">{chapter.label}</span><div className="reader-controls"><button type="button" aria-label="缩小字号" onClick={() => setFontSize(size => Math.max(16, size - 1))}>A−</button><button type="button" aria-label="放大字号" onClick={() => setFontSize(size => Math.min(24, size + 1))}>A+</button>{resume > 200 && <button type="button" onClick={jumpToSaved}>继续上次阅读</button>}</div></div>
+  return <main className="reading-shell chapter-shell">
+    <div className="reading-tools"><div><strong>{book.title}</strong><div className="reading-label">第 {index + 1} 章 / 共 {book.chapters.length} 章 · 已读 {progress}%</div></div><div className="reader-controls"><button type="button" aria-label="缩小字号" onClick={() => setFontSize(size => Math.max(16, size - 1))}>A−</button><button type="button" aria-label="放大字号" onClick={() => setFontSize(size => Math.min(24, size + 1))}>A+</button>{resume > 200 && <button type="button" onClick={jumpToSaved}>继续上次阅读</button>}</div>
+    <div className="reading-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress / 100})` }} /></div></div>
     <article className="reader prose" ref={articleRef} style={{ '--reader-font-size': `${fontSize}px` }}>
       <h1>{chapter.title}</h1>
       {chapterStatus === 'loading' && <p className="reader-loading" role="status">正在载入本章…</p>}
       {chapterStatus === 'error' && <p className="reader-loading" role="alert">本章暂时无法载入，请刷新重试。</p>}
       {chapterStatus === 'ready' && <div className="prose-content" dangerouslySetInnerHTML={{ __html: chapterHtml }} />}
     </article>
-    <nav className="chapter-nav" aria-label="章节导航">{previous ? <a href={`/novels/${book.slug}/${previous.file}`}>← 上一章</a> : <span>第一章</span>}<a href={`/novels/${book.slug}/index.html`}>章节目录</a>{next ? <a href={`/novels/${book.slug}/${next.file}`}>下一章 →</a> : <span>本部完</span>}</nav>
-    <p className="chapter-feedback"><a href={`/trilogy/?book=${book.slug}&chapter=${chapterNumber}#feedback`}>对这一章提建议 ↗</a></p>
-  </Page>;
+    <nav className="reading-links" aria-label="阅读操作">{previous && <a className="reading-link" href={`/novels/${book.slug}/${previous.file}`}>← 上一章</a>}<a className="reading-link" href={`/novels/${book.slug}/index.html`}>章节目录</a>{next && <a className="reading-link" href={`/novels/${book.slug}/${next.file}`}>下一章 →</a>}<a className="reading-link" href={`/trilogy/?book=${book.slug}&chapter=${chapterNumber}#feedback`}>对这一章提建议 ↗</a><a className="reading-link" href="/novels/">返回小说</a></nav>
+  </main>;
 }
