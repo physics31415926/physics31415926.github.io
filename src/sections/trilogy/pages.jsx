@@ -12,8 +12,8 @@ export function TrilogyPage({ initialBook, initialChapter }) {
   useEffect(() => setMounted(true), []);
   const book = mounted ? books.find(item => item.slug === initialBook) : null;
   const chapter = book?.chapters[Number(initialChapter?.match(/\d+/)?.[0]) - 1];
-  return <main className="reading-shell"><h1 className="visually-hidden">三部曲读者反馈</h1>
-    <FeedbackForm initialBook={initialBook} initialChapter={initialChapter} />
+  return <main className="reading-shell feedback-page"><h1 className="visually-hidden">三部曲读者反馈</h1>
+    <FeedbackForm key={book?.slug || 'series'} book={book} chapter={chapter} />
     <a className="reading-link" href={chapter ? `/novels/${book.slug}/${chapter.file}` : '/novels/'}>{chapter ? '← 返回本章' : '← 返回小说'}</a>
   </main>;
 }

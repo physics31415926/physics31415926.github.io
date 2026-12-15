@@ -1,23 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { books } from '../../data/novels.json';
 
 const FEEDBACK_ENDPOINT = 'https://formsubmit.co/ajax/lingxiaowang31415926@gmail.com';
 
-export function FeedbackForm({ initialBook = 'series', initialChapter = '' }) {
+export function FeedbackForm({ book, chapter }) {
   const [status, setStatus] = useState('提交时会显示处理状态。');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [selectedBook, setSelectedBook] = useState(initialBook);
-  const [chapterText, setChapterText] = useState(initialChapter);
+  const [selectedBook, setSelectedBook] = useState(book?.slug || 'series');
+  const [chapterText, setChapterText] = useState('');
   const formRef = useRef(null);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const book = params.get('book');
-    const chapter = params.get('chapter');
-    if (book && books.some(item => item.slug === book)) setSelectedBook(book);
-    if (chapter && /^\d{1,3}$/.test(chapter)) setChapterText(`第 ${Number(chapter)} 章`);
-  }, []);
 
   async function submit(event) {
     event.preventDefault();
@@ -65,10 +57,14 @@ export function FeedbackForm({ initialBook = 'series', initialChapter = '' }) {
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <label className="honeypot" aria-hidden="true">Leave empty<input name="_honey" tabIndex="-1" autoComplete="off" /></label>
-        <div className="form-row">
+        {chapter ? <div className="feedback-context">
+          <span>本章反馈</span><strong>《{book.title}》 · {chapter.label}</strong>
+          <input type="hidden" name="作品" value={book.title} />
+          <input type="hidden" name="章节" value={chapter.label} />
+        </div> : <div className="form-row">
           <label>评价的作品<select name="作品" value={selectedBook === 'series' ? 'series' : (books.find(book => book.slug === selectedBook)?.title || 'series')} onChange={event => { const chosen = books.find(book => book.title === event.target.value); setSelectedBook(chosen?.slug || 'series'); }} required><option value="series">三部曲整体</option>{books.map(book => <option value={book.title} key={book.slug}>{book.title}</option>)}</select></label>
           <label>读到哪里了？（选填）<input name="章节" maxLength="100" value={chapterText} onChange={event => setChapterText(event.target.value)} placeholder="例如：第一部第 8 章" /></label>
-        </div>
+        </div>}
         <div className="form-row">
           <label>整体感受<select name="整体感受" defaultValue="未评分"><option value="未评分">暂不评分</option><option>5 · 非常喜欢</option><option>4 · 喜欢</option><option>3 · 一般</option><option>2 · 有待改进</option><option>1 · 不太喜欢</option></select></label>
           <label>反馈类型<select name="反馈类型"><option>阅读感受</option><option>剧情与人物</option><option>世界观与逻辑</option><option>文字纠错</option><option>网站阅读体验</option><option>其他建议</option></select></label>

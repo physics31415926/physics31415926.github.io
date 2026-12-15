@@ -159,7 +159,18 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
   background-size: auto, 110px; background-color: hsl(var(--hue) 40% 34%); background-blend-mode: normal, soft-light;
 }
 .shelf-rail { background: linear-gradient(#36241c55, #21161077), url('/tiles/wood.webp') bottom / 500px 120px; }
-.shelf-rail a { color: #fff3d4; background: #503e2e; border-color: #ad9870; box-shadow: inset 0 1px #ffffff29, 0 1px 2px #1f170f88; }
+.shelf-rail { gap: 0; background-image: linear-gradient(#24190ecc,#342017c9), url('/tiles/wood.webp'); }
+.shelf-rail a { color: #ffe7ba; background: transparent; border: 0; box-shadow: none; text-shadow: 0 1px 2px #211007; }
+.shelf-rail a + a { position: relative; }
+.shelf-rail a + a::before { content: ''; position: absolute; left: 0; height: 1em; width: 1px; background: #d9c39588; }
+.shelf-rail a:is(:hover,:focus-visible) { background: transparent; color: #fff7e6; text-decoration: underline; }
+.feedback-page { --green: #713c30; --mint: #f6ebda; --line: #dac9b2; --paper: #fffaf1; --muted: #716051; color: #412e28; }
+.feedback-page .section-heading { background: linear-gradient(105deg,#422421ee,#774a30bd),url('/tiles/cloth.webp') center / 240px; color: #fff1ce; padding: 18px 24px; }
+.feedback-page .section-heading .eyebrow { color: #f1dcb1; }
+.feedback-page form { background: #fffaf1; }
+.feedback-page .button { background: #67392f; color: #fff1ce; }
+.feedback-context { display: grid; gap: 3px; padding: 10px 14px; border-left: 3px solid #99664a; background: #f5ead8; }
+.feedback-context span { font-size: .8rem; color: var(--muted); }
 .tiles .tile[data-section='novels'] {
   --accent: #fff1ce;
   background: linear-gradient(105deg, #422421ed 0%, #64372ed9 48%, #774a30a6), url('/tiles/cloth.webp') center / 240px;
