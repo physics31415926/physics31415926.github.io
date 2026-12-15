@@ -1,10 +1,12 @@
 import React from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { HomePage } from './pages/HomePage.jsx';
+import { NovelsPage } from './sections/novels/NovelsPage.jsx';
 import { books, TrilogyPage, BookIndexPage, ReaderPage } from './sections/trilogy/pages.jsx';
 import './style.css';
 
 export function App({ page }) {
+  if (page.type === 'novels') return <NovelsPage />;
   if (page.type === 'trilogy') return <TrilogyPage initialBook={page.initialBook} initialChapter={page.initialChapter} />;
   if (page.type === 'book') return <BookIndexPage book={page.book} />;
   if (page.type === 'chapter') return <ReaderPage book={page.book} chapter={page.chapter} />;
@@ -23,6 +25,7 @@ function trilogyPage(search) {
 }
 
 export function resolvePage(pathname, search = '') {
+  if (/^\/novels\/?(index\.html)?$/.test(pathname)) return { type: 'novels' };
   if (/^\/trilogy\/?(index\.html)?$/.test(pathname)) return trilogyPage(search);
   const match = pathname.match(/^\/novels\/([^/]+)\/(index\.html|\d{2}\.html)?$/);
   if (!match) return { type: 'home' };

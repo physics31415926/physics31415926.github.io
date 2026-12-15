@@ -16,3 +16,4 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .project-description{font-size:.88rem;color:var(--muted)}
 @media(max-width:800px){.project-grid{grid-template-columns:1fr}}
 .empty-note{color:var(--muted);font-size:.88rem;margin:0}
+.section-title{margin:0}

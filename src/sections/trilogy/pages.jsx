@@ -23,8 +23,8 @@ export function BookGrid() {
 }
 
 export function TrilogyPage({ initialBook, initialChapter }) {
-  return <Page current="trilogy">
-    <Breadcrumb items={[{ label: '三部曲' }]} />
+  return <Page current="novels">
+    <Breadcrumb items={[{ label: '小说', href: '/novels/' }, { label: '三部曲' }]} />
     <section className="hero hero-home">
       <p className="eyebrow">Science fiction / A trilogy</p>
       <h1>当我们改变，<br /><span>什么仍是我们？</span></h1>
@@ -42,8 +42,8 @@ export function TrilogyPage({ initialBook, initialChapter }) {
 }
 
 export function BookIndexPage({ book }) {
-  return <Page current="trilogy" className="book-index">
-    <Breadcrumb items={[{ label: '三部曲', href: '/trilogy/' }, { label: book.title }]} />
+  return <Page current="novels" className="book-index">
+    <Breadcrumb items={[{ label: '小说', href: '/novels/' }, { label: '三部曲', href: '/trilogy/' }, { label: book.title }]} />
     <section className="book-intro"><p className="eyebrow">Trilogy / {book.number}</p><h1>{book.title}</h1><p className="question">{book.question}</p><p>{book.description}</p><p className="reading-label">{book.chapters.length} 章 · 建议按三部顺序阅读</p><div className="actions"><a className="button" href={`/novels/${book.slug}/01.html`}>从第一章开始 →</a><a className="text-link" href="/trilogy/#books">返回系列</a></div></section>
     <section className="section"><div className="section-heading"><h2>章节目录</h2><span className="eyebrow">Contents</span></div><ol className="toc">{book.chapters.map(chapter => <li key={chapter.file}><a href={`/novels/${book.slug}/${chapter.file}`}>{chapter.label}</a></li>)}</ol></section>
   </Page>;
@@ -99,8 +99,8 @@ export function ReaderPage({ book, chapter }) {
   }
 
   const chapterNumber = String(index + 1).padStart(2, '0');
-  return <Page current="trilogy" className="reader-layout">
-    <div className="reader-topline"><Breadcrumb items={[{ label: '三部曲', href: '/trilogy/' }, { label: book.title, href: `/novels/${book.slug}/index.html` }, { label: `第 ${index + 1} 章` }]} /><span>{book.number} / {chapterNumber} · 共 {book.chapters.length} 章</span></div>
+  return <Page current="novels" className="reader-layout">
+    <div className="reader-topline"><Breadcrumb items={[{ label: '小说', href: '/novels/' }, { label: '三部曲', href: '/trilogy/' }, { label: book.title, href: `/novels/${book.slug}/index.html` }, { label: `第 ${index + 1} 章` }]} /><span>{book.number} / {chapterNumber} · 共 {book.chapters.length} 章</span></div>
     <div className="reading-progress" aria-label={`本章阅读进度 ${progress}%`}><span style={{ transform: `scaleX(${progress / 100})` }} /></div>
     <div className="reader-toolbar"><span className="reading-label">{chapter.label}</span><div className="reader-controls"><button type="button" aria-label="缩小字号" onClick={() => setFontSize(size => Math.max(16, size - 1))}>A−</button><button type="button" aria-label="放大字号" onClick={() => setFontSize(size => Math.min(24, size + 1))}>A+</button>{resume > 200 && <button type="button" onClick={jumpToSaved}>继续上次阅读</button>}</div></div>
     <article className="reader prose" ref={articleRef} style={{ '--reader-font-size': `${fontSize}px` }}>
