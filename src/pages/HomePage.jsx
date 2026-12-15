@@ -1,23 +1,35 @@
 import React from 'react';
 import { Page } from '../components/Layout.jsx';
-import { ProjectList } from '../sections/projects/ProjectList.jsx';
+import { sections } from '../site.config.js';
 
-// 首页只按板块排列，不放介绍文字。新增栏目时在这里加一个 HomeSection。
-function HomeSection({ id, title, eyebrow, more, children }) {
-  return <section id={id} className="section home-section">
-    <div className="section-heading"><h2>{title}</h2>{more ? <a className="text-link" href={more.href}>{more.label}</a> : <span className="eyebrow">{eyebrow}</span>}</div>
-    {children}
-  </section>;
+// 鼠标在方块上移动时，把位置写进 CSS 变量，样式里用它画跟随光斑和轻微倾斜。
+function trackPointer(event) {
+  const tile = event.currentTarget;
+  const rect = tile.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  tile.style.setProperty('--x', `%`);
+  tile.style.setProperty('--y', `%`);
+  tile.style.setProperty('--rx', `deg`);
+  tile.style.setProperty('--ry', `deg`);
 }
 
+function resetPointer(event) {
+  const tile = event.currentTarget;
+  tile.style.setProperty('--rx', '0deg');
+  tile.style.setProperty('--ry', '0deg');
+}
+
+// 首页只有栏目方块，每个栏目一个，点击进入。
 export function HomePage() {
   return <Page current="home" className="home">
     <h1 className="visually-hidden">Physics π</h1>
-    <HomeSection id="novels" title="小说">
-      <div className="project-grid"><a className="project" href="/novels/"><span className="project-name">进入小说 →</span></a></div>
-    </HomeSection>
-    <HomeSection id="projects" title="项目" more={{ href: 'https://github.com/physics31415926', label: 'GitHub ↗' }}>
-      <ProjectList />
-    </HomeSection>
+    <nav className="tiles" aria-label="栏目">
+      {sections.map((section, i) => <a className="tile" href={section.href} key={section.id} style={{ '--i': i }} onPointerMove={trackPointer} onPointerLeave={resetPointer}>
+        <span className="tile-symbol" aria-hidden="true">{section.symbol}</span>
+        <span className="tile-title">{section.title}</span>
+        <span className="tile-english">{section.english} <b aria-hidden="true">→</b></span>
+      </a>)}
+    </nav>
   </Page>;
 }
