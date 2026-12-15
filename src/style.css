@@ -167,7 +167,6 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .feedback-page { --green: #713c30; --mint: #f6ebda; --line: #dac9b2; --paper: #fffaf1; --muted: #716051; color: #412e28; }
 .feedback-page .section-heading { background: linear-gradient(105deg,#422421ee,#774a30bd),url('/tiles/cloth.webp') center / 240px; color: #fff1ce; padding: 18px 24px; }
 .feedback-page .section-heading .eyebrow { color: #f1dcb1; }
-.feedback-page form { background: #fffaf1; }
 .feedback-page .button { background: #67392f; color: #fff1ce; }
 .feedback-context { display: grid; gap: 3px; padding: 10px 14px; border-left: 3px solid #99664a; background: #f5ead8; }
 .feedback-context span { font-size: .8rem; color: var(--muted); }
@@ -210,7 +209,7 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .feedback-page { --green: var(--stationery-ink); --line: #c7bda5; --mint: #efe8d5; --paper: #fffaf0; --muted: #5c6254; color: var(--stationery-ink); }
 .feedback-page .section-heading { border-bottom: 3px solid var(--stationery-brass); }
 .feedback-page .section-heading .eyebrow { color: #e9d8aa; }
-.feedback-page form { background: var(--paper); }
+.feedback-page form { background: transparent; }
 .feedback-page .feedback-context { background: var(--mint); border-color: #9a8253; }
 .feedback-page .button { background: var(--stationery-ink); color: var(--paper); }
 .feedback-page .reading-link { color: var(--stationery-ink); background: var(--mint); }
