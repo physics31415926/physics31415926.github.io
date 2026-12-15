@@ -32,4 +32,13 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 .tile-english b{display:inline-block;font-weight:400;transition:transform .3s ease}
 .tile:hover .tile-english b{transform:translateX(6px)}
 @keyframes tile-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.directory-grid{width:min(100%,960px);display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,18%);gap:clamp(14px,2vw,24px)}
+.directory-panel{min-width:0;padding:clamp(20px,3vw,36px);border:1px solid var(--line);border-radius:8px;background:var(--paper) linear-gradient(135deg,var(--paper),var(--mint));position:relative;isolation:isolate}
+.directory-panel:before{content:'';position:absolute;z-index:-1;inset:0;opacity:.3;background:no-repeat right top / auto 140px;pointer-events:none}
+.fiction-panel:before{background-image:url('/tiles/fiction.svg')}.projects-panel:before{background-image:url('/tiles/projects.svg')}
+.directory-panel h2{margin:.2em 0 .8em}.directory-panel h2 a{text-decoration:none}.projects-panel>.text-link{display:inline-block;margin-top:22px}
+.book-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+.mini-tile{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:6px;text-decoration:none}.mini-tile:hover{border-color:var(--green);background:#fff}.mini-tile>span:last-child{font-size:.8rem;color:var(--muted)}
+.return-tile{min-height:110px;justify-content:center;align-items:center;font-weight:600}
+@media(max-width:680px){.directory-grid{grid-template-columns:1fr}.return-tile{min-height:64px;flex-direction:row;gap:10px;padding:12px}}
 @media(prefers-reduced-motion:reduce){.tile,.tile-symbol,.tile-english b{animation:none;transition:none;transform:none!important}}

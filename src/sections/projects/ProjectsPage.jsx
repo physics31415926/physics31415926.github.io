@@ -1,13 +1,14 @@
 import React from 'react';
-import { Page, Breadcrumb } from '../../components/Layout.jsx';
+import { TileDirectory } from '../../components/TileDirectory.jsx';
 import { ProjectList } from './ProjectList.jsx';
 
 export function ProjectsPage() {
-  return <Page current="projects" className="home">
-    <Breadcrumb items={[{ label: '项目' }]} />
-    <section className="section home-section">
-      <div className="section-heading"><h1 className="section-title">项目</h1><a className="text-link" href="https://github.com/physics31415926" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  return <TileDirectory title="项目">
+    <section className="directory-panel projects-panel">
+      <span className="eyebrow">Projects</span>
+      <h2>项目</h2>
       <ProjectList />
+      <a className="text-link" href="https://github.com/physics31415926" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </section>
-  </Page>;
+  </TileDirectory>;
 }
