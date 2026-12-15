@@ -21,7 +21,7 @@ function resetPointer(event) {
 
 // 首页只有栏目方块，不带导航栏和页脚。每个栏目一个方块，点击进入。
 export function HomePage() {
-  return <main className="home-tiles">
+  return <main className="home-tiles landing-page">
     <h1 className="visually-hidden">Physics π</h1>
     <nav className="tiles" aria-label="栏目">
       {sections.map((section, i) => <a className="tile" data-section={section.id} href={section.href} key={section.id} style={{ '--i': i }} onPointerMove={trackPointer} onPointerLeave={resetPointer}>

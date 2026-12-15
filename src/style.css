@@ -185,3 +185,42 @@ nav a[aria-current="page"]{color:var(--green);text-decoration:underline}
 }
 .tiles .tile[data-section] .tile-art { width: 77%; filter: sepia(.5); opacity: .87; }
 .tiles .tile[data-section='projects'] .tile-art { filter: grayscale(.8) sepia(.25) hue-rotate(135deg); }
+
+/* A single paper, ink and brass palette for the landing and feedback pages. */
+:root {
+  --stationery-paper: #f6f0e3;
+  --stationery-ink: #203e36;
+  --stationery-brass: #cfb981;
+  --stationery-cover: linear-gradient(110deg,#183a31f5,#345346df), url('/tiles/cloth.webp') center / 240px;
+}
+.home-tiles:not(.directory), body:has(.feedback-page) { background: var(--stationery-paper); }
+.tiles .tile[data-section='novels'], .feedback-page .section-heading {
+  --accent: #fff3d6;
+  background: var(--stationery-cover);
+  color: var(--accent);
+  border-color: var(--stationery-ink);
+}
+.tiles .tile[data-section='projects'] {
+  --accent: var(--stationery-ink);
+  background-color: #e6dbc0;
+  background-image: linear-gradient(90deg,#eee4cdfa,transparent 85%),linear-gradient(#5973672b 1px,transparent 1px),linear-gradient(90deg,#5973672b 1px,transparent 1px);
+  border-color: #aa9c7c;
+}
+.tiles .tile[data-section='projects'] .tile-art { filter: sepia(.55); }
+.feedback-page { --green: var(--stationery-ink); --line: #c7bda5; --mint: #efe8d5; --paper: #fffaf0; --muted: #5c6254; color: var(--stationery-ink); }
+.feedback-page .section-heading { border-bottom: 3px solid var(--stationery-brass); }
+.feedback-page .section-heading .eyebrow { color: #e9d8aa; }
+.feedback-page form { background: var(--paper); }
+.feedback-page .feedback-context { background: var(--mint); border-color: #9a8253; }
+.feedback-page .button { background: var(--stationery-ink); color: var(--paper); }
+.feedback-page .reading-link { color: var(--stationery-ink); background: var(--mint); }
+
+.home-tiles.landing-page { min-height: 0; width: min(calc(100% - 48px), 820px); margin: clamp(48px, 16vh, 148px) auto; padding: 0; }
+body:has(.landing-page) { background: var(--stationery-paper); }
+.landing-page .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: clamp(16px, 2.5vw, 28px); }
+.landing-page .tiles .tile { min-width: 0; min-height: 0; height: clamp(185px, 27vh, 240px); }
+@media (max-width: 600px) {
+  .home-tiles.landing-page { width: min(calc(100% - 40px), 380px); margin-block: clamp(30px, 9vh, 72px); }
+  .landing-page .tiles { grid-template-columns: 1fr; }
+  .landing-page .tiles .tile { height: clamp(145px, 21vh, 175px); }
+}
