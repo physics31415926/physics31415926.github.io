@@ -1,6 +1,5 @@
 import React from 'react';
 import { novels } from '../../site.config.js';
-import { TileDirectory } from '../../components/TileDirectory.jsx';
 import { books } from '../../data/novels.json';
 
 export function NovelList() {
@@ -13,9 +12,16 @@ export function NovelList() {
       ) : <a className="book-spine" href={novel.href}><span>{novel.title}</span></a>}
     </section>)}
     <div className="bookcase-row empty-shelf" aria-hidden="true" />
+    <nav className="shelf-rail" aria-label="书架操作">
+      <a href="/trilogy/#feedback">读者反馈</a>
+      <a href="/">返回首页</a>
+    </nav>
   </div>;
 }
 
 export function NovelsPage() {
-  return <TileDirectory title="小说" section="novels" action={{ href: '/trilogy/#feedback', title: '读者反馈' }}><NovelList /></TileDirectory>;
+  return <main className="home-tiles directory" data-section="novels">
+    <h1 className="visually-hidden">小说</h1>
+    <NovelList />
+  </main>;
 }
