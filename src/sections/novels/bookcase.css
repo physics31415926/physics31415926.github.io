@@ -49,7 +49,7 @@
 /* The anchor is the spine. Two folded faces give it continuous page and
    cover edges as the volume turns toward the reader. */
 #books .book-spine {
-  --depth: clamp(38px, 4.6vw, 84px);
+  --depth: calc(var(--height) * .64);
   --height: clamp(188px, 32vh, 360px);
   flex: 0 0 clamp(48px, 5.5vw, 98px);
   height: var(--height);
@@ -62,9 +62,9 @@
 }
 #books .book-spine[data-book="shoreless"] { height: calc(var(--height) * .91); }
 #books .book-spine[data-book="horizon"] { height: calc(var(--height) * .96); }
-#books [data-book="ecliptic"] { --cover: url('/tiles/cover-ecliptic.webp'); }
-#books [data-book="shoreless"] { --cover: url('/tiles/cover-shoreless.webp'); }
-#books [data-book="horizon"] { --cover: url('/tiles/cover-horizon.webp'); }
+#books [data-book="ecliptic"] { --cover: url('/tiles/cover-ecliptic.webp'); --jacket: url('/tiles/jacket-ecliptic.webp'); }
+#books [data-book="shoreless"] { --cover: url('/tiles/cover-shoreless.webp'); --jacket: url('/tiles/jacket-shoreless.webp'); }
+#books [data-book="horizon"] { --cover: url('/tiles/cover-horizon.webp'); --jacket: url('/tiles/jacket-horizon.webp'); }
 #books .book-spine[data-book] {
   background: linear-gradient(90deg,#120e133b,transparent 15%,transparent 82%,#120e1370), var(--cover) center / 100% 100%;
 }
@@ -82,7 +82,7 @@
   left: 100%; top: 0; width: var(--depth); height: 100%;
   transform: rotateY(90deg);
   border: 1px solid #2d2116;
-  background: linear-gradient(90deg, #20170f99, transparent 20%, #281a1733), var(--cover, linear-gradient(#69533f,#473624)) center / 100% 100%;
+  background: linear-gradient(90deg, #20170f50, transparent 12%), var(--jacket, linear-gradient(#69533f,#473624)) center / 100% 100%;
   box-shadow: inset 0 0 0 3px #20180f3b, inset 0 0 0 4px #d9b87d59;
 }
 #books .book-spine::after {
